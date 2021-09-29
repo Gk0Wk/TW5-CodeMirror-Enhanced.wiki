@@ -48,7 +48,7 @@ initFoo();
 How to fetch all addons registered to this service 如何获取一个服务模块的所有插件:
 
 ```typescript
-let addons: ServiceManager.Addons = ServiceManager.getAddons("ClickableToken")
+let addons: ServiceManager.Addons = ServiceManager.getAddons("Foo")
 ```
 
 Suggest to fetch and refresh addons list in `onHook` method, because addon list may change. Addons can be dynamically loaded/unloaded by adding/removing the service tags. 建议在`onHook`方法中获取并刷新插件列表，因为插件列表可能会改变。通过添加/删除服务标签，可以动态地加载/卸载附加插件。
