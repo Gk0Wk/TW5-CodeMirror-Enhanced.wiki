@@ -14,7 +14,7 @@ Word is weak, just show the code. 下面将主要贴代码，不做过多的文�
 `src/core/service/foo/Main.ts`:
 
 ```typescript
-// Declare if  in need
+// Declare if in need
 declare var $tw: any;
 declare function require(path: string): any;
 
@@ -27,7 +27,7 @@ export function init(): void {
     name: "Foo",                                               // Service Name           服务名称
     tag: "$:/CodeMirrorEnhanced/Foo",                          // Addon Register Tag     插件注册标签
     onLoad: function (CodeMirror: any): void {},               // Execute once when service is on load 当服务模块第一次加载时执行
-    onHook: function (editor: any, name: string): void {       // Execute everytime when a new editor instance is created 每次编辑器实例被创建时执行
+    onHook: function (editor: any, name: string): void {       // Execute every time when a new editor instance is created 每次编辑器实例被创建时执行
       editor.on("mousedown", function (cm: any, event: any) {  //   - editor: CodeMirror editor instance  编辑器实例
         ...                                                    //   - name: Name of this Service          本服务名称
       });
@@ -51,4 +51,4 @@ How to fetch all addons registered to this service 如何获取一个服务模�
 let addons: ServiceManager.Addons = ServiceManager.getAddons("Foo")
 ```
 
-Suggest to fetch and refresh addons list in `onHook` method, because addon list may change. Addons can be dynamically loaded/unloaded by adding/removing the service tags. 建议在`onHook`方法中获取并刷新插件列表，因为插件列表可能会改变。通过添加/删除服务标签，可以动态地加载/卸载附加插件。
+Suggest fetching the addon list from `ServiceManager` every time when using it, because the addon list may change. Addons can be dynamically loaded/unloaded by adding/removing the service tags. 建议在每次使用的插件列表时候都直接从`ServiceManager`获取，因为插件列表可能会改变。通过添加/删除服务标签，可以动态地加载/卸载附加插件。
