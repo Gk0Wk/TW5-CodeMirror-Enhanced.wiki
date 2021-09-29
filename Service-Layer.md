@@ -6,7 +6,7 @@ This chapter introduces the service layer, including how to register a service m
 
 Word is weak, just show the code. 下面将主要贴代码，不做过多的文字解释(写文档实在太累了)。
 
-## Register a new service
+## Register a new service 注册一个服务
 
 * Write your service module in `src/core/service/YourServiceName/`.
 * 请在`src/core/service/服务名/`路径下编写服务模块。
