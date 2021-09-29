@@ -8,10 +8,10 @@ Word is weak, just show the code. 下面将主要贴代码，不做过多的文�
 
 ## Register a new service 注册一个服务
 
-* Write your service module in `src/core/service/YourServiceName/`.
-* 请在`src/core/service/服务名/`路径下编写服务模块。
+* Write your service module in `src/core/services/YourServiceName/`.
+* 请在`src/core/services/服务名/`路径下编写服务模块。
 
-`src/core/service/foo/Main.ts`:
+`src/core/services/foo/Main.ts`:
 
 ```typescript
 // Declare if in need
@@ -39,7 +39,7 @@ export function init(): void {
 `src/core/Main.ts`:
 
 ```typescript
-import { init as initFoo } from "./service/foo/Main.ts";
+import { init as initFoo } from "./services/foo/Main.ts";
 initFoo();
 ```
 
