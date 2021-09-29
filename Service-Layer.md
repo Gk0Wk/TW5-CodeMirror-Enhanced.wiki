@@ -25,7 +25,7 @@ import * as ServiceManager from "../ServiceManager";
 export function init(): void {
   ServiceManager.registerService({
     name: "Foo",                                               // Service Name           服务名称
-    tag: "$:/CodeMirrorEnhanced/ClickableToken",               // Addon Register Tag     插件注册标签
+    tag: "$:/CodeMirrorEnhanced/Foo",                          // Addon Register Tag     插件注册标签
     onLoad: function (CodeMirror: any): void {},               // Execute once when service is on load 当服务模块第一次加载时执行
     onHook: function (editor: any, name: string): void {       // Execute everytime when a new editor instance is created 每次编辑器实例被创建时执行
       editor.on("mousedown", function (cm: any, event: any) {  //   - editor: CodeMirror editor instance  编辑器实例
