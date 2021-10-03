@@ -24,14 +24,15 @@ import * as ServiceManager from "../ServiceManager";
 // Register your Service
 export function init(): void {
   ServiceManager.registerService({
-    name: "Foo",                                               // Service Name           服务名称
-    tag: "$:/CodeMirrorEnhanced/Foo",                          // Addon Register Tag     插件注册标签
-    onLoad: function (CodeMirror: any): void {},               // Execute once when service is on load 当服务模块第一次加载时执行
-    onHook: function (editor: any, name: string): void {       // Execute every time when a new editor instance is created 每次编辑器实例被创建时执行
+    name: "Foo",                                               // Service Name                     服务名称
+    tag: "$:/CodeMirrorEnhanced/Foo",                          // Addon Register Tag, nullable     插件注册标签，可为null
+    onLoad: function (CodeMirror: any, cme: object): void {},  // Execute once when service is on load 当服务模块第一次加载时执行
+    onHook: function (editor: any, cme: object): void {        // Execute every time when a new editor instance is created 每次编辑器实例被创建时执行
       editor.on("mousedown", function (cm: any, event: any) {  //   - editor: CodeMirror editor instance  编辑器实例
-        ...                                                    //   - name: Name of this Service          本服务名称
+        ...                                                    //   - cme: API of CodeMirror-Enhanced     CodeMirror-Enhanced的API
       });
     },
+    api: {}                                                    // API of this service, nullable    服务提供的API，可为null
   });
 }
 ```
@@ -52,3 +53,9 @@ let addons: ServiceManager.Addons = ServiceManager.getAddons("Foo")
 ```
 
 Suggest fetching the addon list from `ServiceManager` every time when using it, because the addon list may change. Addons can be dynamically loaded/unloaded by adding/removing the service tags. 建议在每次使用的插件列表时候都直接从`ServiceManager`获取，因为插件列表可能会改变。通过添加/删除服务标签，可以动态地加载/卸载附加插件。
+
+How to get API of the service 如何获得服务的API:
+
+```typescript
+cme.service.Foo.xxx
+```
